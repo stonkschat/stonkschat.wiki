@@ -24,8 +24,18 @@ SPEC:
 
 https://www.reddit.com/dev/api
 
+## FETCH COMMENTS
+
+Do we do this on a poll?  How do we ensure we no comments are missed or skipped?
+
+I am not seeing this on the docs, this was taken from the `Subreddit-Streamer` project
+
+EXAMPLE: https://www.reddit.com/r/wallstreetbets/comments/.json?sort=new&limit=10
+
 ## FETCH USER
 
 Since we want to sort comments by user things such as karma, and age of account, we need to first fetch all comments, then aggregate all those usernames in each comment, and fetch the details on the user.
 
 https://www.reddit.com/dev/api/#GET_user_{username}_about
+
+EXAMPLE: https://www.reddit.com/user/OPINION_IS_UNPOPULAR/about/.json
