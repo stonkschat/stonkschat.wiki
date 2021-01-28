@@ -16,3 +16,16 @@ SPEC:
   - Sorted by account age, karma in wsb
   - Tabs grouping (what exactly? age / karma?)
   - 
+
+
+# REDDITAPI
+
+## DOCS
+
+https://www.reddit.com/dev/api
+
+## FETCH USER
+
+Since we want to sort comments by user things such as karma, and age of account, we need to first fetch all comments, then aggregate all those usernames in each comment, and fetch the details on the user.
+
+https://www.reddit.com/dev/api/#GET_user_{username}_about
