@@ -32,6 +32,13 @@ I am not seeing this on the docs, this was taken from the `Subreddit-Streamer` p
 
 EXAMPLE: https://www.reddit.com/r/wallstreetbets/comments/.json?sort=new&limit=10
 
+## FETCH COMMENTS (LIVE THREAD)
+Live thread is a great way to get every single comment as they get posted.
+
+Reddit doc on live comment endpoint: https://www.reddit.com/dev/api/#GET_api_live_by_id_%7Bnames%7D
+
+JS wrapper consuming Reddit websocket for live thread: https://github.com/not-an-aardvark/snoowrap#live-threads
+
 ## FETCH USER
 
 Since we want to sort comments by user things such as karma, and age of account, we need to first fetch all comments, then aggregate all those usernames in each comment, and fetch the details on the user.
@@ -39,3 +46,11 @@ Since we want to sort comments by user things such as karma, and age of account,
 https://www.reddit.com/dev/api/#GET_user_{username}_about
 
 EXAMPLE: https://www.reddit.com/user/OPINION_IS_UNPOPULAR/about/.json
+
+Or [snoowrap](https://github.com/not-an-aardvark/snoowrap) (same library mentioned above in Fetch Comments section) can also be used to get user info as follows:
+```
+r.getUser('not_an_aardvark').fetch().then(userInfo => {
+  console.log(userInfo.name); // 'not_an_aardvark'
+  console.log(userInfo.created_utc); // 1419104352
+});
+```
